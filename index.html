@@ -2996,7 +2996,7 @@
   }
 
     /* ================================================================
-       PAC AI Chat R1 – tách namespace pac-ai-* để không chồng CSS PAC.
+       PAC AI Chat R2 – tách namespace pac-ai-* để không chồng CSS PAC.
        ================================================================ */
     .pac-ai-launch {
       position: fixed;
@@ -3819,7 +3819,7 @@
   })();
 </script>
   
-  <!-- PAC AI Chat R1 -->
+  <!-- PAC AI Chat R2 -->
   <button type="button" id="pacAiLaunch" class="pac-ai-launch" aria-label="Mở PAC AI Chat" aria-controls="pacAiPanel" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M7 12h.01M12 12h.01M17 12h.01"/></svg>
     Chat PAC AI
@@ -3834,7 +3834,7 @@
   </section>
   <script>
     /* PAC AI – chỉ sửa URL sau lần đầu Deploy Apps Script. Không đưa API key vào đây. */
-    const PAC_AI_WEB_APP_URL = ''; // Ví dụ: https://script.google.com/macros/s/.../exec
+    const PAC_AI_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbygBubK_iiwdA4hn7kWvbih1ApcFsIgc8EWWEkwXjj7NxOwZr1YpXGWhWE7elw9UJDoLw/exec';
     (() => {
       'use strict';
       const launch = document.getElementById('pacAiLaunch');
@@ -3855,8 +3855,20 @@
             frame.title = 'PAC AI Chat';
             frame.className = 'pac-ai-frame';
             frame.referrerPolicy = 'no-referrer';
-            frame.src = url;
             frame.loading = 'eager';
+            frame.src = url;
+
+            // Mở nhanh và có hướng dẫn nếu Google hạn chế đăng nhập trong iframe.
+            const pending = document.createElement('div');
+            pending.className = 'pac-ai-placeholder';
+            pending.textContent = 'Đang mở cửa sổ PAC AI...';
+            content.appendChild(pending);
+            frame.addEventListener('load', () => {
+              pending.remove();
+            }, { once: true });
+            frame.addEventListener('error', () => {
+              pending.textContent = 'Không thể tải PAC AI trong cửa sổ. Hãy chọn Mở Tab Riêng.';
+            }, { once: true });
             content.appendChild(frame);
             newTab.href = url;
             newTab.hidden = false;
@@ -3874,6 +3886,6 @@
       });
     })();
   </script>
-  <!-- /PAC AI Chat R1 -->
+  <!-- /PAC AI Chat R2 -->
 </body>
 </html>
