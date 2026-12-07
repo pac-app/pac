@@ -2994,7 +2994,63 @@
   
     stroke-linejoin: round;
   }
-</style>
+
+    /* ================================================================
+       PAC AI Chat R1 – tách namespace pac-ai-* để không chồng CSS PAC.
+       ================================================================ */
+    .pac-ai-launch {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 99990;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 52px;
+      min-width: 128px;
+      padding: 0 16px;
+      border: 1px solid #006aa6;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #008fcf, #006aa6);
+      box-shadow: 0 7px 0 #00557e, 0 13px 28px rgba(0, 77, 122, .22);
+      color: #fff;
+      font: 700 14px/1 Arial, sans-serif;
+      cursor: pointer;
+    }
+    .pac-ai-launch:hover { filter: brightness(1.08); }
+    .pac-ai-launch:active { transform: translateY(2px); box-shadow: 0 5px 0 #00557e; }
+    .pac-ai-launch svg { width: 21px; height: 21px; flex: 0 0 21px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .pac-ai-launch:focus-visible, .pac-ai-panel button:focus-visible, .pac-ai-panel a:focus-visible { outline: 3px solid #e6007e; outline-offset: 3px; }
+    .pac-ai-panel {
+      position: fixed;
+      z-index: 99989;
+      right: 22px;
+      bottom: 88px;
+      width: min(428px, calc(100vw - 24px));
+      height: min(675px, calc(100dvh - 110px));
+      display: grid;
+      grid-template-rows: 44px minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid #a6d7ee;
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 19px 65px rgba(0, 77, 122, .28);
+    }
+    .pac-ai-panel[hidden] { display: none !important; }
+    .pac-ai-panel-head { display: flex; align-items: center; gap: 9px; padding: 0 11px 0 15px; background: #f4fbff; color: #006aa6; border-bottom: 1px solid #cbe8f3; }
+    .pac-ai-panel-head strong { flex: 1; font-size: 14px; }
+    .pac-ai-panel-head button { width: 31px; height: 31px; border: 1px solid #b8dcea; border-radius: 7px; background: #fff; color: #006aa6; font-size: 19px; line-height: 1; cursor: pointer; }
+    .pac-ai-frame { border: 0; height: 100%; width: 100%; background: #f3fbff; }
+    .pac-ai-placeholder { padding: 25px 18px; text-align: left; font: 13px/1.7 Arial, sans-serif; color: #006aa6; }
+    .pac-ai-placeholder strong { display: block; font-size: 15px; margin-bottom: 8px; }
+    .pac-ai-newtab { display: inline-flex; text-decoration: none; font-size: 13px; color: #006aa6; border: 1px solid #badbe9; background: #fff; border-radius: 7px; padding: 5px 9px; margin: 4px 0 0 auto; }
+    .pac-ai-newtab[hidden] { display: none; }
+    @media (max-width: 560px) {
+      .pac-ai-launch { right: 14px; bottom: 14px; min-width: 110px; height: 48px; padding: 0 12px; }
+      .pac-ai-panel { right: 8px; bottom: 75px; width: calc(100vw - 16px); height: calc(100dvh - 90px); border-radius: 13px; }
+    }
+  </style>
   </head>
   <body>
     <div class="page-shell">
@@ -3762,5 +3818,62 @@
           renderCalendar(); });
   })();
 </script>
-  </body>
+  
+  <!-- PAC AI Chat R1 -->
+  <button type="button" id="pacAiLaunch" class="pac-ai-launch" aria-label="Mở PAC AI Chat" aria-controls="pacAiPanel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M7 12h.01M12 12h.01M17 12h.01"/></svg>
+    Chat PAC AI
+  </button>
+  <section id="pacAiPanel" class="pac-ai-panel" role="dialog" aria-label="Cửa sổ PAC AI Chat" hidden>
+    <div class="pac-ai-panel-head">
+      <strong>PAC AI Assistant</strong>
+      <a id="pacAiNewTab" class="pac-ai-newtab" target="_blank" rel="noopener noreferrer" hidden>Mở Tab Riêng</a>
+      <button id="pacAiClose" type="button" aria-label="Đóng Chat AI">×</button>
+    </div>
+    <div id="pacAiContent" style="min-height:0;"></div>
+  </section>
+  <script>
+    /* PAC AI – chỉ sửa URL sau lần đầu Deploy Apps Script. Không đưa API key vào đây. */
+    const PAC_AI_WEB_APP_URL = ''; // Ví dụ: https://script.google.com/macros/s/.../exec
+    (() => {
+      'use strict';
+      const launch = document.getElementById('pacAiLaunch');
+      const panel = document.getElementById('pacAiPanel');
+      const close = document.getElementById('pacAiClose');
+      const content = document.getElementById('pacAiContent');
+      const newTab = document.getElementById('pacAiNewTab');
+      let initialized = false;
+      function toggle(force) {
+        const open = typeof force === 'boolean' ? force : panel.hidden;
+        panel.hidden = !open;
+        launch.setAttribute('aria-expanded', String(open));
+        if (open && !initialized) {
+          initialized = true;
+          const url = String(PAC_AI_WEB_APP_URL || '').trim();
+          if (/^https:\/\/script\.google\.com\/macros\/s\/[^\s/]+\/exec(?:\?.*)?$/.test(url)) {
+            const frame = document.createElement('iframe');
+            frame.title = 'PAC AI Chat';
+            frame.className = 'pac-ai-frame';
+            frame.referrerPolicy = 'no-referrer';
+            frame.src = url;
+            frame.loading = 'eager';
+            content.appendChild(frame);
+            newTab.href = url;
+            newTab.hidden = false;
+          } else {
+            content.innerHTML = '<div class="pac-ai-placeholder"><strong>Giao diện PAC AI đã sẵn sàng.</strong>Để chat thực tế, triển khai dự án Apps Script PAC AI rồi dán URL /exec vào hằng số <code>PAC_AI_WEB_APP_URL</code> trong file trang chủ GitHub.<p>Không nhập API key vào GitHub.</p></div>';
+          }
+        }
+        if (open) close.focus();
+        else launch.focus();
+      }
+      launch.addEventListener('click', () => toggle());
+      close.addEventListener('click', () => toggle(false));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !panel.hidden) toggle(false);
+      });
+    })();
+  </script>
+  <!-- /PAC AI Chat R1 -->
+</body>
 </html>
