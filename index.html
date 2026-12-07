@@ -2996,8 +2996,7 @@
   }
 
     /* ================================================================
-       PAC CHATGPT – không sử dụng OpenAI API
-       Bộ chọn pac-ai-* tách biệt với giao diện 12 ứng dụng PAC.
+       PAC AI Chat R2 – tách namespace pac-ai-* để không chồng CSS PAC.
        ================================================================ */
     .pac-ai-launch {
       position: fixed;
@@ -3021,143 +3020,35 @@
     }
     .pac-ai-launch:hover { filter: brightness(1.08); }
     .pac-ai-launch:active { transform: translateY(2px); box-shadow: 0 5px 0 #00557e; }
-    .pac-ai-launch svg {
-      width: 21px;
-      height: 21px;
-      flex: 0 0 21px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.3;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .pac-ai-launch svg { width: 21px; height: 21px; flex: 0 0 21px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .pac-ai-launch:focus-visible, .pac-ai-panel button:focus-visible, .pac-ai-panel a:focus-visible { outline: 3px solid #e6007e; outline-offset: 3px; }
     .pac-ai-panel {
       position: fixed;
       z-index: 99989;
       right: 22px;
       bottom: 88px;
       width: min(428px, calc(100vw - 24px));
-      height: min(610px, calc(100dvh - 110px));
+      height: min(675px, calc(100dvh - 110px));
       display: grid;
-      grid-template-rows: 46px minmax(0, 1fr);
+      grid-template-rows: 44px minmax(0, 1fr);
       overflow: hidden;
       border: 1px solid #a6d7ee;
       border-radius: 17px;
       background: #fff;
       box-shadow: 0 19px 65px rgba(0, 77, 122, .28);
-      font: 13px/1.5 Arial, sans-serif;
     }
     .pac-ai-panel[hidden] { display: none !important; }
-    .pac-ai-panel-head {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 0 11px 0 15px;
-      background: #f4fbff;
-      color: #006aa6;
-      border-bottom: 1px solid #cbe8f3;
-    }
-    .pac-ai-panel-head strong { flex: 1; min-width: 0; font-size: 14px; }
-    .pac-ai-close {
-      width: 31px;
-      height: 31px;
-      border: 1px solid #b8dcea;
-      border-radius: 7px;
-      background: #fff;
-      color: #006aa6;
-      font-size: 19px;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .pac-ai-body {
-      min-height: 0;
-      overflow-y: auto;
-      padding: 17px;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      background: linear-gradient(160deg, #f3fbff, #fff 75%);
-      color: #006aa6;
-    }
-    .pac-ai-welcome {
-      padding: 13px 14px;
-      border: 1px solid #cbe8f3;
-      border-radius: 12px;
-      background: #fff;
-    }
-    .pac-ai-welcome b { display: block; margin-bottom: 6px; font-size: 15px; }
-    .pac-ai-welcome p { margin: 0 0 8px; color: #176c91; }
-    .pac-ai-welcome p:last-child { margin-bottom: 0; }
-    .pac-ai-group-title { margin: 0; font-weight: 700; font-size: 13px; }
-    .pac-ai-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .pac-ai-chip {
-      padding: 7px 9px;
-      border: 1px solid #a6d7ee;
-      border-radius: 9px;
-      background: #fff;
-      color: #006aa6;
-      font: 600 12px/1.35 Arial, sans-serif;
-      text-align: left;
-      cursor: pointer;
-    }
-    .pac-ai-chip:hover { border-color: #008fcf; background: #e9f7ff; }
-    .pac-ai-label { display: block; font-size: 13px; font-weight: 700; }
-    .pac-ai-prompt {
-      display: block;
-      width: 100%;
-      min-height: 108px;
-      padding: 10px 11px;
-      resize: vertical;
-      border: 1px solid #89bfd6;
-      border-radius: 9px;
-      background: #fff;
-      color: #005c88;
-      font: 13px/1.55 Arial, sans-serif;
-    }
-    .pac-ai-prompt:focus { outline: 2px solid #e6007e; outline-offset: 1px; }
-    .pac-ai-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-    .pac-ai-copy, .pac-ai-open {
-      min-height: 39px;
-      flex: 1 1 140px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 9px 11px;
-      border: 1px solid #008fcf;
-      border-radius: 9px;
-      font: 700 13px/1.25 Arial, sans-serif;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .pac-ai-copy { background: #e8f7ff; color: #006aa6; }
-    .pac-ai-open { background: #008fcf; color: #fff; }
-    .pac-ai-copy:hover { background: #d9f1ff; }
-    .pac-ai-open:hover { background: #006aa6; color: #fff; }
-    .pac-ai-status { margin: 0; font-size: 12px; color: #176c91; }
-    .pac-ai-status[hidden] { display: none; }
-    .pac-ai-note {
-      margin-top: auto;
-      padding-top: 11px;
-      border-top: 1px solid #d7e9f1;
-      color: #637d89;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-    .pac-ai-launch:focus-visible,
-    .pac-ai-panel button:focus-visible,
-    .pac-ai-panel a:focus-visible { outline: 3px solid #e6007e; outline-offset: 3px; }
+    .pac-ai-panel-head { display: flex; align-items: center; gap: 9px; padding: 0 11px 0 15px; background: #f4fbff; color: #006aa6; border-bottom: 1px solid #cbe8f3; }
+    .pac-ai-panel-head strong { flex: 1; font-size: 14px; }
+    .pac-ai-panel-head button { width: 31px; height: 31px; border: 1px solid #b8dcea; border-radius: 7px; background: #fff; color: #006aa6; font-size: 19px; line-height: 1; cursor: pointer; }
+    .pac-ai-frame { border: 0; height: 100%; width: 100%; background: #f3fbff; }
+    .pac-ai-placeholder { padding: 25px 18px; text-align: left; font: 13px/1.7 Arial, sans-serif; color: #006aa6; }
+    .pac-ai-placeholder strong { display: block; font-size: 15px; margin-bottom: 8px; }
+    .pac-ai-newtab { display: inline-flex; text-decoration: none; font-size: 13px; color: #006aa6; border: 1px solid #badbe9; background: #fff; border-radius: 7px; padding: 5px 9px; margin: 4px 0 0 auto; }
+    .pac-ai-newtab[hidden] { display: none; }
     @media (max-width: 560px) {
       .pac-ai-launch { right: 14px; bottom: 14px; min-width: 110px; height: 48px; padding: 0 12px; }
-      .pac-ai-panel {
-        right: 8px;
-        bottom: 75px;
-        width: calc(100vw - 16px);
-        height: calc(100dvh - 90px);
-        border-radius: 13px;
-      }
-      .pac-ai-body { padding: 13px; }
+      .pac-ai-panel { right: 8px; bottom: 75px; width: calc(100vw - 16px); height: calc(100dvh - 90px); border-radius: 13px; }
     }
   </style>
   </head>
@@ -3928,142 +3819,73 @@
   })();
 </script>
   
-  <!-- =============================================================
-       PAC ChatGPT (tài khoản ChatGPT hiện có) – không sử dụng API.
-       ChatGPT không hỗ trợ nhúng trực tiếp vào iframe của trang chủ.
-       Khung này chỉ hỗ trợ chuẩn bị và sao chép câu hỏi an toàn.
-       ============================================================= -->
-  <button type="button" id="pacAiLaunch" class="pac-ai-launch"
-          aria-label="Mở trợ lý ChatGPT" aria-controls="pacAiPanel" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>
-      <path d="M7 12h.01M12 12h.01M17 12h.01"/>
-    </svg>
+  <!-- PAC AI Chat R3 -->
+  <button type="button" id="pacAiLaunch" class="pac-ai-launch" aria-label="Mở PAC AI Chat" aria-controls="pacAiPanel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M7 12h.01M12 12h.01M17 12h.01"/></svg>
     Chat PAC AI
   </button>
-
-  <section id="pacAiPanel" class="pac-ai-panel" role="dialog"
-           aria-label="Trợ lý ChatGPT cho PAC" aria-modal="false" hidden>
+  <section id="pacAiPanel" class="pac-ai-panel" role="dialog" aria-label="Cửa sổ PAC AI Chat" hidden>
     <div class="pac-ai-panel-head">
-      <strong>PAC AI · ChatGPT</strong>
-      <button type="button" id="pacAiClose" class="pac-ai-close" aria-label="Đóng trợ lý">×</button>
+      <strong>PAC AI Assistant</strong>
+      <a id="pacAiNewTab" class="pac-ai-newtab" target="_blank" rel="noopener noreferrer" hidden>Mở Tab Riêng</a>
+      <button id="pacAiClose" type="button" aria-label="Đóng Chat AI">×</button>
     </div>
-
-    <div class="pac-ai-body">
-      <div class="pac-ai-welcome">
-        <b>Trợ lý ChatGPT cho PAC</b>
-        <p>Bạn có thể soạn câu hỏi ngay tại trang chủ PAC, sao chép và mở ChatGPT bằng tài khoản của mình.</p>
-        <p><strong>Lưu ý:</strong> ChatGPT sẽ mở trong tab riêng. Gói ChatGPT Plus không cho phép nhúng cuộc trò chuyện AI trực tiếp vào khung này.</p>
-      </div>
-
-      <p class="pac-ai-group-title">Câu hỏi gợi ý</p>
-      <div class="pac-ai-chips" aria-label="Câu hỏi gợi ý">
-        <button type="button" class="pac-ai-chip"
-                data-pac-question="Hướng dẫn tôi xây dựng quy trình quản lý nhập, xuất, tồn kho NVL trong hệ thống PAC.">Quản lý Kho NVL</button>
-        <button type="button" class="pac-ai-chip"
-                data-pac-question="Giúp tôi xây dựng danh sách kiểm tra khi lập KHSX, đối chiếu nhu cầu NVL và đơn hàng.">Hỗ trợ KHSX</button>
-        <button type="button" class="pac-ai-chip"
-                data-pac-question="Soạn mẫu báo cáo tình trạng PO, giao hàng và tồn kho cho hệ thống PAC.">Báo cáo PO</button>
-      </div>
-
-      <label for="pacAiPrompt" class="pac-ai-label">Câu hỏi của bạn</label>
-      <textarea id="pacAiPrompt" class="pac-ai-prompt" rows="4" maxlength="5000"
-                placeholder="Nhập câu hỏi cần ChatGPT hỗ trợ..."></textarea>
-
-      <div class="pac-ai-actions">
-        <button id="pacAiCopy" type="button" class="pac-ai-copy">Sao Chép Câu Hỏi</button>
-        <a id="pacAiOpen" class="pac-ai-open" href="https://chatgpt.com/"
-           target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a>
-      </div>
-      <p id="pacAiStatus" class="pac-ai-status" role="status" aria-live="polite" hidden></p>
-
-      <p class="pac-ai-note">
-        Mỗi nhân viên dùng tài khoản ChatGPT của riêng mình (có thể là gói Free).
-        Dữ liệu nội bộ PAC không được tự động gửi hay đồng bộ sang ChatGPT.
-        Không sao chép Mã PIN, API Key hoặc thông tin nhạy cảm.
-      </p>
-    </div>
+    <div id="pacAiContent" style="min-height:0;"></div>
   </section>
-
   <script>
-    // PAC ChatGPT – chỉ giao diện và chuyển hướng; không có API Key / Apps Script.
+    /* PAC AI – chỉ sửa URL sau lần đầu Deploy Apps Script. Không đưa API key vào đây. */
+    const PAC_AI_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbygBubK_iiwdA4hn7kWvbih1ApcFsIgc8EWWEkwXjj7NxOwZr1YpXGWhWE7elw9UJDoLw/exec';
     (() => {
       'use strict';
-
       const launch = document.getElementById('pacAiLaunch');
       const panel = document.getElementById('pacAiPanel');
       const close = document.getElementById('pacAiClose');
-      const prompt = document.getElementById('pacAiPrompt');
-      const copyButton = document.getElementById('pacAiCopy');
-      const status = document.getElementById('pacAiStatus');
-
-      function setStatus(message) {
-        status.textContent = message;
-        status.hidden = !message;
-      }
-
+      const content = document.getElementById('pacAiContent');
+      const newTab = document.getElementById('pacAiNewTab');
+      let initialized = false;
       function toggle(force) {
         const open = typeof force === 'boolean' ? force : panel.hidden;
         panel.hidden = !open;
         launch.setAttribute('aria-expanded', String(open));
-        if (open) {
-          close.focus();
-        } else {
-          launch.focus();
-        }
-      }
+        if (open && !initialized) {
+          initialized = true;
+          const url = String(PAC_AI_WEB_APP_URL || '').trim();
+          if (/^https:\/\/script\.google\.com\/macros\/s\/[^\s/]+\/exec(?:\?.*)?$/.test(url)) {
+            const frame = document.createElement('iframe');
+            frame.title = 'PAC AI Chat';
+            frame.className = 'pac-ai-frame';
+            frame.referrerPolicy = 'no-referrer';
+            frame.loading = 'eager';
+            frame.src = url;
 
-      async function copyQuestion() {
-        const question = prompt.value.trim();
-        if (!question) {
-          setStatus('Vui lòng nhập câu hỏi trước khi sao chép.');
-          prompt.focus();
-          return;
-        }
-
-        let copied = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(question);
-            copied = true;
-          }
-        } catch (_) {
-          // Clipboard có thể bị trình duyệt chặn; thử phương án dự phòng.
-        }
-
-        if (!copied) {
-          prompt.focus();
-          prompt.select();
-          try {
-            copied = document.execCommand('copy');
-          } catch (_) {
-            copied = false;
+            // Mở nhanh và có hướng dẫn nếu Google hạn chế đăng nhập trong iframe.
+            const pending = document.createElement('div');
+            pending.className = 'pac-ai-placeholder';
+            pending.textContent = 'Đang mở cửa sổ PAC AI...';
+            content.appendChild(pending);
+            frame.addEventListener('load', () => {
+              pending.remove();
+            }, { once: true });
+            frame.addEventListener('error', () => {
+              pending.textContent = 'Không thể tải PAC AI trong cửa sổ. Hãy chọn Mở Tab Riêng.';
+            }, { once: true });
+            content.appendChild(frame);
+            newTab.href = url;
+            newTab.hidden = false;
+          } else {
+            content.innerHTML = '<div class="pac-ai-placeholder"><strong>Giao diện PAC AI đã sẵn sàng.</strong>Để chat thực tế, triển khai dự án Apps Script PAC AI rồi dán URL /exec vào hằng số <code>PAC_AI_WEB_APP_URL</code> trong file trang chủ GitHub.<p>Không nhập API key vào GitHub.</p></div>';
           }
         }
-
-        setStatus(copied
-          ? 'Đã sao chép. Bấm “Mở ChatGPT”, sau đó nhấn Ctrl + V để dán câu hỏi.'
-          : 'Không thể sao chép tự động. Hãy chọn nội dung và nhấn Ctrl + C.');
+        if (open) close.focus();
+        else launch.focus();
       }
-
       launch.addEventListener('click', () => toggle());
       close.addEventListener('click', () => toggle(false));
-      copyButton.addEventListener('click', copyQuestion);
-
-      document.querySelectorAll('[data-pac-question]').forEach(button => {
-        button.addEventListener('click', () => {
-          prompt.value = button.dataset.pacQuestion || '';
-          setStatus('');
-          prompt.focus();
-        });
-      });
-
-      prompt.addEventListener('input', () => setStatus(''));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !panel.hidden) toggle(false);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !panel.hidden) toggle(false);
       });
     })();
   </script>
-  <!-- /PAC ChatGPT -->
+  <!-- /PAC AI Chat R3 -->
 </body>
 </html>
