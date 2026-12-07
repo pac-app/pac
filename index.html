@@ -3006,20 +3006,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      height: 52px;
-      min-width: 128px;
-      padding: 0 16px;
-      border: 1px solid #006aa6;
+      gap: 10px;
+      height: 54px;
+      min-width: 132px;
+      padding: 0 17px;
+      border: 1px solid #00659c;
+      border-bottom-width: 4px;
       border-radius: 28px;
-      background: linear-gradient(135deg, #008fcf, #006aa6);
-      box-shadow: 0 7px 0 #00557e, 0 13px 28px rgba(0, 77, 122, .22);
+      background: linear-gradient(180deg, #12a7ea 0%, #008fcf 58%, #0079b6 100%);
+      box-shadow: 0 6px 0 #00557e, 0 12px 24px rgba(0, 77, 122, .22);
       color: #fff;
       font: 700 14px/1 Arial, sans-serif;
       cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, filter .15s ease;
     }
     .pac-ai-launch:hover { filter: brightness(1.08); }
-    .pac-ai-launch:active { transform: translateY(3px); box-shadow: 0 3px 0 #00557e, 0 7px 14px rgba(0, 77, 122, .20); }
+    .pac-ai-launch:active { transform: translateY(4px); box-shadow: 0 1px 0 #00557e, 0 5px 10px rgba(0, 77, 122, .16); }
     .pac-ai-launch svg { width: 21px; height: 21px; flex: 0 0 21px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
     .pac-ai-launch:focus-visible, .pac-ai-panel button:focus-visible, .pac-ai-panel a:focus-visible { outline: 3px solid #e6007e; outline-offset: 3px; }
     .pac-ai-panel {
@@ -3853,7 +3855,7 @@
   
   <!-- PAC AI Chat R3 -->
   <button type="button" id="pacAiLaunch" class="pac-ai-launch" aria-label="Mở PAC AI Chat" aria-controls="pacAiPanel" aria-expanded="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M7 12h.01M12 12h.01M17 12h.01"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="4"></rect><path d="M12 3v3"></path><path d="M9 11h.01"></path><path d="M15 11h.01"></path><path d="M8 15h8"></path></svg>
     Chat PAC AI
   </button>
   <section id="pacAiPanel" class="pac-ai-panel" role="dialog" aria-label="Cửa sổ PAC AI Chat" hidden>
