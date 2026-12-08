@@ -3102,24 +3102,6 @@
       font-size: 15px;
       margin-bottom: 8px;
     }
-    .pac-ai-newtab {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      color: #006aa6;
-      border: 1px solid #badbe9;
-      background: #fff;
-      border-radius: 9px;
-      padding: 6px 11px;
-      margin: 4px 0 0 auto;
-      box-shadow: none;
-      transition: background .16s ease, transform .10s ease;
-    }
-    .pac-ai-newtab:hover { background: #eaf7ff; }
-    .pac-ai-newtab:active { background: #dcefff; transform: scale(.98); }
-    .pac-ai-newtab[hidden] { display: none; }
 
     /* Desktop thấp: đặt robot phía trên Đồng Hồ để tránh chồng phần lịch/giờ. */
     @media (min-width: 1500px) and (max-height: 849px) {
@@ -3959,7 +3941,7 @@
   <section id="pacAiPanel" class="pac-ai-panel" role="dialog" aria-label="Cửa sổ Trợ Lý PAC" hidden>
     <div class="pac-ai-panel-head">
       <strong>Trợ Lý PAC</strong>
-      <a id="pacAiNewTab" class="pac-ai-newtab" target="_blank" rel="noopener noreferrer" hidden>Mở Tab Riêng</a>
+
       <button id="pacAiClose" type="button" aria-label="Đóng Chat AI">×</button>
     </div>
     <div id="pacAiContent" style="min-height:0;"></div>
@@ -3973,7 +3955,7 @@
       const panel = document.getElementById('pacAiPanel');
       const close = document.getElementById('pacAiClose');
       const content = document.getElementById('pacAiContent');
-      const newTab = document.getElementById('pacAiNewTab');
+
       let initialized = false;
       function toggle(force) {
         const open = typeof force === 'boolean' ? force : panel.hidden;
@@ -4007,11 +3989,10 @@
               pending.remove();
             }, { once: true });
             frame.addEventListener('error', () => {
-              pending.textContent = 'Trợ Lý PAC chưa thể hiển thị trong cửa sổ này. Vui lòng chọn Mở Tab Riêng.';
+              pending.textContent = 'Trợ Lý PAC tạm thời chưa thể hiển thị. Vui lòng thử lại sau hoặc liên hệ quản trị hệ thống.';
             }, { once: true });
             content.appendChild(frame);
-            newTab.href = url;
-            newTab.hidden = false;
+
           } else {
             content.innerHTML = '<div class="pac-ai-placeholder"><strong>Trợ Lý PAC tạm thời chưa thể kết nối.</strong>Vui lòng liên hệ quản trị hệ thống để được hỗ trợ.</div>';
           }
