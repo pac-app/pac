@@ -3164,13 +3164,14 @@
       }
     }
 
-    /* R27 – Khóa trang chủ khi mở Trợ Lý PAC.
-       Chỉ iframe và các vùng nhập/cuộn trong Trợ Lý PAC được thao tác.
-       Body được giữ đúng vị trí cuộn cũ qua JavaScript, không ảnh hưởng desktop. */
-    html.pac-ai-scroll-locked,
-    body.pac-ai-scroll-locked {
-      overflow: hidden !important;
-      overscroll-behavior: none;
+    /* R30 – Chỉ khóa cuộn Trang Chủ trên Mobile khi mở Trợ Lý PAC.
+       Desktop được cuộn bình thường; Mobile giữ hành vi của R27. */
+    @media (max-width: 820px) {
+      html.pac-ai-scroll-locked,
+      body.pac-ai-scroll-locked {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+      }
     }
     .pac-ai-panel {
       overscroll-behavior: contain;
@@ -4009,13 +4010,15 @@
 
       let initialized = false;
 
-      // R27: khóa riêng cuộn của Trang Chủ, không khóa cuộn trong iframe Trợ Lý PAC.
-      // Ghi lại vị trí + inline style để khi đóng khôi phục đúng vị trí đang xem.
+      // R30: Desktop vẫn cuộn được Trang Chủ khi mở Trợ Lý PAC.
+      // Mobile (<=820px) giữ nguyên khóa cuộn như R27.
+      const mobileMedia = window.matchMedia('(max-width: 820px)');
       let homeScrollLock = null;
       const lockProperties = ['position', 'top', 'left', 'right', 'width', 'overflow'];
 
       function lockHomeScroll() {
-        if (homeScrollLock) return;
+        // Không khóa cuộn nền trên Desktop; chỉ khóa trong giao diện Mobile.
+        if (!mobileMedia.matches || homeScrollLock) return;
         const body = document.body;
         const doc = document.documentElement;
         const styleBefore = {};
@@ -4068,7 +4071,6 @@
 
       // Chrome Android/iOS: khi bàn phím mở, visualViewport nhỏ hơn layout
       // viewport. Dùng kích thước thực đang nhìn thấy cho cửa sổ mobile.
-      const mobileMedia = window.matchMedia('(max-width: 820px)');
       function syncPacAiMobileViewport() {
         if (!mobileMedia.matches) {
           panel.style.removeProperty('--pac-ai-vv-top');
@@ -4087,6 +4089,15 @@
       }
       window.addEventListener('resize', syncPacAiMobileViewport, { passive: true });
       syncPacAiMobileViewport();
+
+      // Nếu đổi kích thước cửa sổ khi chat đang mở, áp dụng đúng quy tắc
+      // Desktop = cuộn Trang Chủ; Mobile = khóa Trang Chủ.
+      mobileMedia.addEventListener('change', () => {
+        if (panel.hidden) return;
+        if (mobileMedia.matches) lockHomeScroll();
+        else unlockHomeScroll();
+        syncPacAiMobileViewport();
+      });
 
       function toggle(force) {
         const open = typeof force === 'boolean' ? force : panel.hidden;
