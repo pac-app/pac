@@ -3163,6 +3163,45 @@
         border-radius: 13px;
       }
     }
+
+    /* ================================================================
+       R26 - Trợ Lý PAC / mobile: bàn phím ảo và cuộn nội dung.
+       - Giữ nguyên desktop; mobile mở cửa sổ vừa vùng màn hình nhìn thấy.
+       - Chiều cao cập nhật theo visualViewport để ô nhập không bị che.
+       - Không khóa thao tác vuốt trong iframe.
+       ================================================================ */
+    #pacAiContent {
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .pac-ai-frame {
+      display: block;
+      min-height: 0;
+    }
+    @media (max-width: 820px) {
+      .pac-ai-panel {
+        top: calc(var(--pac-ai-vv-top, 0px) + 6px);
+        bottom: auto;
+        left: 6px;
+        right: 6px;
+        width: auto;
+        max-width: none;
+        height: max(120px, calc(var(--pac-ai-vv-height, 100dvh) - 12px));
+        max-height: none;
+        border-radius: 13px;
+      }
+      .pac-ai-panel-head { min-height: 44px; }
+      body:has(#pacAiPanel:not([hidden])) .pac-ai-launch {
+        visibility: hidden;
+        pointer-events: none;
+      }
+      body:has(#pacAiPanel:not([hidden])) .tool-toggle[data-tool="pacCalendar"],
+      body:has(#pacAiPanel:not([hidden])) .tool-toggle[data-tool="pacClock"] {
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
   </style>
   </head>
   <body>
@@ -3957,9 +3996,33 @@
       const content = document.getElementById('pacAiContent');
 
       let initialized = false;
+
+      // Chrome Android/iOS: khi bàn phím mở, visualViewport nhỏ hơn layout
+      // viewport. Dùng kích thước thực đang nhìn thấy cho cửa sổ mobile.
+      const mobileMedia = window.matchMedia('(max-width: 820px)');
+      function syncPacAiMobileViewport() {
+        if (!mobileMedia.matches) {
+          panel.style.removeProperty('--pac-ai-vv-top');
+          panel.style.removeProperty('--pac-ai-vv-height');
+          return;
+        }
+        const viewport = window.visualViewport;
+        const top = viewport ? Math.max(0, viewport.offsetTop) : 0;
+        const height = viewport ? viewport.height : window.innerHeight;
+        panel.style.setProperty('--pac-ai-vv-top', Math.round(top) + 'px');
+        panel.style.setProperty('--pac-ai-vv-height', Math.round(height) + 'px');
+      }
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncPacAiMobileViewport);
+        window.visualViewport.addEventListener('scroll', syncPacAiMobileViewport);
+      }
+      window.addEventListener('resize', syncPacAiMobileViewport, { passive: true });
+      syncPacAiMobileViewport();
+
       function toggle(force) {
         const open = typeof force === 'boolean' ? force : panel.hidden;
         panel.hidden = !open;
+        if (open) syncPacAiMobileViewport();
         launch.setAttribute('aria-expanded', String(open));
         if (open) {
           document.querySelectorAll('.pac-tool.is-open').forEach(tool => {
