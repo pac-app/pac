@@ -3091,6 +3091,38 @@
       width: 100%;
       background: #f3fbff;
     }
+    #pacAiContent {
+      position: relative;
+      background: #f3fbff;
+    }
+    #pacAiContent > iframe { display: block; }
+    .pac-ai-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: #f3fbff;
+    }
+    .pac-ai-loading span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #087db2;
+      opacity: 0;
+      animation: pacAiPulse 1.1s ease-in-out 300ms infinite;
+    }
+    .pac-ai-loading span:nth-child(2) { animation-delay: 440ms; }
+    .pac-ai-loading span:nth-child(3) { animation-delay: 580ms; }
+    @keyframes pacAiPulse {
+      0%, 100% { opacity: .25; }
+      40% { opacity: 1; transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pac-ai-loading span { animation: none; opacity: .65; }
+    }
     .pac-ai-placeholder {
       padding: 25px 18px;
       text-align: left;
@@ -4125,15 +4157,20 @@
             frame.loading = 'eager';
             frame.src = url;
 
-            // Mở nhanh và có hướng dẫn nếu Google hạn chế đăng nhập trong iframe.
+            // Lớp chờ nằm trên iframe để giữ nguyên vị trí của form.
             const pending = document.createElement('div');
-            pending.className = 'pac-ai-placeholder';
-            pending.textContent = 'Đang mở Trợ Lý PAC...';
+            pending.className = 'pac-ai-loading';
+            pending.setAttribute('role', 'status');
+            pending.setAttribute('aria-label', 'Đang tải trợ lý');
+            for (let i = 0; i < 3; i++) pending.appendChild(document.createElement('span'));
             content.appendChild(pending);
             frame.addEventListener('load', () => {
               pending.remove();
             }, { once: true });
             frame.addEventListener('error', () => {
+              frame.remove();
+              pending.className = 'pac-ai-placeholder';
+              pending.removeAttribute('aria-label');
               pending.textContent = 'Trợ Lý PAC tạm thời chưa thể hiển thị. Vui lòng thử lại sau hoặc liên hệ quản trị hệ thống.';
             }, { once: true });
             content.appendChild(frame);
