@@ -1769,8 +1769,47 @@
         isolation: isolate;
       }
 
+      /* PAC | Chữ nổi trắng ngọc trai, độ sâu theo cỡ chữ. */
       .company-title {
         position: relative;
+        color: #fff;
+        filter: drop-shadow(0 .022em 0 #bfdae6)
+                drop-shadow(0 .026em 0 #779bb2)
+                drop-shadow(0 .075em .065em rgba(0,32,65,.48));
+      }
+
+      .hero-copy .hero-tagline {
+        text-shadow: 0 .06em .04em #00375c73, 0 .13em .22em #002e5059;
+      }
+
+      @supports (background-clip: text) or (-webkit-background-clip: text) {
+        .company-title {
+          background-image:
+            linear-gradient(113deg,transparent 45%,#fff8 48%,#fff 50%,#fff8 52%,transparent 55%),
+            linear-gradient(180deg,#fff 16%,#f8fcff 38%,#e1edf6 58%,#fff 77%,#d3e6f1 90%);
+          background-size: 250% 100%,100% 100%;
+          background-position: 100% 50%,0 0;
+          background-repeat: no-repeat;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+      }
+
+      @media (max-width:820px) {
+        .company-title {
+          filter: drop-shadow(0 .038em 0 #8daec2)
+                  drop-shadow(0 .065em .055em #002b4c75);
+        }
+      }
+
+      @media (forced-colors:active), print {
+        .company-title {
+          background: none;
+          color: CanvasText;
+          filter: none;
+        }
+        .hero-copy .hero-tagline { text-shadow: none; }
       }
 
       .company-sparkles {
@@ -3408,6 +3447,7 @@
         const stops = gradient.querySelectorAll('stop');
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
         const aura = windHero.querySelector('.logo-aura');
+        const title = windHero.querySelector('.company-title');
         const rim = windHero.querySelector('.logo-rim');
         const sheen = rim.querySelector('.logo-sheen');
         const logo = windHero.querySelector('.brand-logo');
@@ -3418,7 +3458,9 @@
           const pulse = .5 - .5 * Math.cos(4 * Math.PI * (t + .11));
           aura.style.opacity = .32 + .58 * pulse;
           const sweep = Math.min(1, Math.max(0, (t - .055) / .115));
-          rim.style.maskPosition = (100 - 100 * sweep) + '% 50%';
+          const shinePosition = (100 - 100 * sweep) + '% 50%';
+          rim.style.maskPosition = shinePosition;
+          title.style.backgroundPosition = shinePosition + ', 0 0';
           rim.style.opacity = sweep > 0 && sweep < 1 ? .68 * Math.sin(Math.PI * sweep) : 0;
         }
 
