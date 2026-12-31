@@ -2405,24 +2405,51 @@
         font-size: 14px;
       }
 
+      /* Trợ Lý PAC — thao tác cửa sổ */
       .pac-ai-panel-head button {
-        width: 34px;
-        height: 34px;
-        border: 1px solid #b8dcea;
-        border-radius: 9px;
-        background: #fff;
-        color: #006aa6;
-        font-size: 19px;
-        line-height: 1;
-        cursor: pointer;
-        box-shadow: none;
-        transition: background .16s ease, transform .10s ease;
-      }
-
-      #pacAiResize {
         display: grid;
         place-items: center;
+        width: 34px;
+        height: 34px;
         padding: 0;
+        border: 0;
+        background: transparent;
+        color: #006aa6;
+        box-shadow: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+
+      .pac-ai-panel-head button svg {
+        filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 1px rgba(0, 74, 119, .3));
+        transition: transform .12s ease, filter .12s ease;
+      }
+
+      .pac-ai-panel-head button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+
+      @media (hover: hover) {
+        .pac-ai-panel-head button:hover svg {
+          transform: translateY(-1px);
+        }
+
+        #pacAiClose:hover {
+          color: #c81b54;
+        }
+      }
+
+      .pac-ai-panel-head button:active svg {
+        transform: translateY(2px) scale(.92);
+        filter: drop-shadow(0 -1px 0 rgba(0, 74, 119, .15));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pac-ai-panel-head button svg {
+          transition: none;
+        }
       }
 
       .pac-ai-panel:not(.is-expanded) .pac-ai-restore-icon,
@@ -2454,15 +2481,6 @@
           border: 0;
           border-radius: 0;
         }
-      }
-
-      .pac-ai-panel-head button:hover {
-        background: #eaf7ff;
-      }
-
-      .pac-ai-panel-head button:active {
-        background: #dcefff;
-        transform: scale(.97);
       }
 
       .pac-ai-frame {
@@ -3727,7 +3745,11 @@
             </g>
           </svg>
         </button>
-        <button id="pacAiClose" type="button" aria-label="Đóng cửa sổ" title="Đóng cửa sổ">×</button>
+        <button id="pacAiClose" type="button" aria-label="Đóng cửa sổ" title="Đóng cửa sổ">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l12 12M16 4L4 16"/>
+          </svg>
+        </button>
       </div>
       <div id="pacAiContent" style="min-height:0;"></div>
     </section>
